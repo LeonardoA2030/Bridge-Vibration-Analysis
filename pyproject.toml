@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bridge-vibration-analysis"
+version = "2.8.11"
+description = "Desktop platform for Operational Modal Analysis (OMA) and vibration-based bridge monitoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "scikit-learn>=1.3",
+    "openpyxl>=3.1",
+    "pillow>=10.0",
+    "joblib>=1.3",
+    "PyWavelets>=1.4",
+]
+
+[project.optional-dependencies]
+ml = ["tensorflow>=2.15"]
+build = ["pyinstaller>=6.0"]

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "Bridge Vibration Analysis: Desktop Platform for Operational Modal Analysis and Structural Health Monitoring"
+version: "2.8.11"
+date-released: "2026-12-28"
+license: MIT
+authors:
+  - family-names: "Altamirano Casas"
+    given-names: "Alfonso Leonardo"
+    orcid: "https://orcid.org/0009-0006-4674-1973"
+  - family-names: "Hernandez Ramirez"
+    given-names: "Katerine Liseth"
+    orcid: "https://orcid.org/0009-0002-5124-2950"
+keywords:
+  - operational modal analysis
+  - structural health monitoring
+  - bridges
+  - SSI-COV
+  - SSI-DATA
+  - FDD
+  - DBSCAN
+  - autoencoder
+  - LSTM
