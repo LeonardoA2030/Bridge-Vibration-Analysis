@@ -247,7 +247,9 @@ def prepare_filtered_signal_for_record(engine, group, engine_cfg):
     matrix = engine.aplicar_sensibilidad(matrix, engine_cfg.sensibilidades())
     y_local = engine.preparar_matriz_oma(matrix, fs, engine_cfg)
     y = engine.corregir_orientacion_sensores(
-        y_local, engine_cfg.corregir_orientacion_real
+        y_local,
+        engine_cfg.corregir_orientacion_real,
+        swap_sensors=engine_cfg.sensores_swap(),
     )
     return t, y, fs
 

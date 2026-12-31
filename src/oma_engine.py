@@ -1207,7 +1207,7 @@ def preparar_ssidata(y, br, max_columns=4000):
     n_possible = n_samples - 2 * br + 1
     if n_possible < max(20, 2 * n_ch):
         raise ValueError(
-            f"Muestras insuficientes para SSI-DATA: N={n_samples}, br={br}."
+            f"Insufficient samples for SSI-DATA: N={n_samples}, br={br}."
         )
 
     n_cols = min(int(max_columns), int(n_possible))
@@ -1605,8 +1605,15 @@ def agrupar_polos_estables(df_polos, vectores, cfg):
     if df_polos is None or len(df_polos) == 0:
         return pd.DataFrame(), pd.DataFrame(), []
 
+    metodo = str(getattr(cfg, "cluster_method", "DBSCAN")).upper()
+    min_cluster_poles = (
+        max(2, int(getattr(cfg, "hdbscan_min_cluster_size", 3)))
+        if metodo == "HDBSCAN"
+        else int(cfg.dbscan_min_samples)
+    )
+
     st = df_polos[df_polos["Estable"] == True].copy().reset_index(drop=True)
-    if len(st) < cfg.dbscan_min_samples:
+    if len(st) < min_cluster_poles:
         st["Cluster"] = -1
         return st, pd.DataFrame(), []
 
@@ -1632,8 +1639,6 @@ def agrupar_polos_estables(df_polos, vectores, cfg):
             )
             D[i, j] = dij
             D[j, i] = dij
-
-    metodo = str(getattr(cfg, "cluster_method", "DBSCAN")).upper()
 
     if metodo == "HDBSCAN":
         if not HDBSCAN_DISPONIBLE:
@@ -1668,7 +1673,7 @@ def agrupar_polos_estables(df_polos, vectores, cfg):
         if cl < 0:
             continue
         g = st[st["Cluster"] == cl].copy()
-        if len(g) < cfg.dbscan_min_samples:
+        if len(g) < min_cluster_poles:
             continue
 
         idxs = list(g.index)

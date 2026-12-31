@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
+from _version import __version__
 from excel_formatting import write_report
 
 RESULT_COLUMNS = ['Registro', 'Etapa', "Real_f1_Hz", "Predicho_f1_Hz", "Error_Hz", "Error_absoluto_Hz", "APE_%"]
@@ -105,7 +106,7 @@ def train(out_dir, config, collect_history, tensorflow, logger=None):
     model_dir = Path(config.model_dir)
     model.save(model_dir / "lstm_f1.keras")
     joblib.dump(scaler, model_dir / "lstm_scaler.joblib")
-    metadata = {"version": "2.8.0", "model_id": str(uuid4()), "sequence_length": length, "records_used": history.loc[history["Registro"] <= train_end, "Registro"].tolist(), "training_end_record": train_end, "data_end_record": int(history["Registro"].iloc[-1]), "validation_records": target_records[split: ].tolist(), "validation_requested": int(config.lstm_validation_records), "validation_applied": nval, "validation_rows": validation.to_dict("records"), "target": "f1_Hz", "random_seed": 42, "validation_method": "Cronológica, un paso; escalador ajustado solo al entrenamiento"}
+    metadata = {"version": __version__, "model_id": str(uuid4()), "sequence_length": length, "records_used": history.loc[history["Registro"] <= train_end, "Registro"].tolist(), "training_end_record": train_end, "data_end_record": int(history["Registro"].iloc[-1]), "validation_records": target_records[split: ].tolist(), "validation_requested": int(config.lstm_validation_records), "validation_applied": nval, "validation_rows": validation.to_dict("records"), "target": "f1_Hz", "random_seed": 42, "validation_method": "Cronológica, un paso; escalador ajustado solo al entrenamiento"}
     (model_dir / "lstm_config.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     if logger:
         logger(f"LSTM trained through R{train_end}; reserved validation: {nval} records; data through R{metadata['data_end_record']}.")
