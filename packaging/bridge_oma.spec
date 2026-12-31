@@ -11,7 +11,7 @@ datas = [
     (str(source / "templates" / "sensor_sensitivity_template.csv"), "templates"),
     (str(source / "templates" / "ml_config_template.json"), "templates"),
     (str(root / "README.md"), "."),
-    (str(source / "assets" / "licenses"), "licenses"),
+    (str(root / "LICENSE"), "."),
 ]
 datas += collect_data_files("tensorflow", include_py_files=False)
 datas += collect_data_files("keras", include_py_files=False)
